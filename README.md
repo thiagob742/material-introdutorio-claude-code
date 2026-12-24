@@ -2,7 +2,7 @@
 
 Material de introdução e kit pronto para importar no Claude: **15 agents especialistas**, **6 skills** (incluindo um script real de conciliação bancária), **hook de proteção**, **templates de memória (CLAUDE.md)**, **workflow** e **trilha de 30 dias**.
 
-> Comece pelo guia interativo: abra `guia/index.html` no navegador.
+> Primeira vez aqui? Siga o [COMECE-AQUI.md](COMECE-AQUI.md): ele traz um prompt para o Claude te apresentar o kit passo a passo. O guia interativo fica em `guia/index.html` (abra no navegador).
 
 ## O que tem aqui
 
@@ -56,7 +56,7 @@ claude
 /plugin marketplace add ./material-introdutorio-claude-code
 /plugin install kit-claude-pro@kit-claude-pro
 ```
-Ou direto do GitHub (repositório privado: cada pessoa precisa ter acesso a ele e estar autenticada no git):
+Ou direto do GitHub, sem clonar:
 ```
 /plugin marketplace add thiagob742/material-introdutorio-claude-code
 /plugin install kit-claude-pro@kit-claude-pro
