@@ -1,6 +1,6 @@
 # Comece aqui
 
-Este repositório é um kit para aprender a usar o Claude e o Claude Code em contabilidade, financeiro, jurídico, desenvolvimento de software e automação. O jeito mais fácil de começar é deixar o próprio Claude te apresentar o material.
+Este repositório é um kit para aprender a usar o Claude e o Claude Code em contabilidade, financeiro, jurídico, desenvolvimento de software e automação. Você não precisa clonar nada à mão: o próprio Claude baixa o material, carrega o contexto e te guia.
 
 ## 1. Instale o Claude Code (se ainda não tiver)
 
@@ -9,37 +9,44 @@ Este repositório é um kit para aprender a usar o Claude e o Claude Code em con
 
 Você precisa de uma conta Claude (Pro, Max, Team ou Enterprise) ou de uma chave da API. Na primeira vez que rodar `claude`, ele pede o login.
 
-## 2. Clone o repositório e abra o Claude dentro dele
+## 2. Abra o Claude na pasta onde quer guardar o material
 
 ```bash
-git clone https://github.com/thiagob742/material-introdutorio-claude-code.git
-cd material-introdutorio-claude-code
+cd ~/Documentos     # ou qualquer pasta sua
 claude
 ```
 
-## 3. Cole este prompt no Claude
+## 3. Cole este prompt
 
 ```text
-Acabei de clonar este repositório. Ele é um kit de introdução ao Claude Code para contabilidade, financeiro, jurídico, software e automação. Quero que você seja meu guia para começar.
+Quero começar a estudar o kit de introdução ao Claude Code do repositório https://github.com/thiagob742/material-introdutorio-claude-code. Faça tudo por mim, nesta ordem:
 
-1. Leia o README.md, o COMECE-AQUI.md, o workflows/WORKFLOW.md e o workflows/TRILHA-30-DIAS.md. Dê uma olhada também nas pastas agents/, skills/, templates/, hooks/ e guia/. Não altere nenhum arquivo nesta etapa.
+1. Baixe o material na pasta atual:
+   - Se a pasta material-introdutorio-claude-code já existir, entre nela e rode git pull.
+   - Senão, rode: git clone https://github.com/thiagob742/material-introdutorio-claude-code.git
+   - Se o git não estiver instalado, baixe https://github.com/thiagob742/material-introdutorio-claude-code/archive/refs/heads/main.zip, extraia e renomeie a pasta para material-introdutorio-claude-code.
+   - Se der erro de acesso (404 ou pedido de senha), pare e me avise que o repositório pode estar privado.
 
-2. Antes do passo a passo, me faça de uma vez só estas perguntas: em qual área eu trabalho, qual sistema operacional eu uso, se já programo ou só uso Excel, e se prefiro instalar os agents para todos os meus projetos ou só para testar.
+2. Entre na pasta material-introdutorio-claude-code e leia o CLAUDE.md dela. Ele descreve o kit e traz uma seção "Onboarding". A partir de agora, use esse repositório como contexto para tudo o que eu perguntar.
 
-3. Com as minhas respostas, me entregue:
-   a) Um overview curto do que tem no kit: os agents (agrupados por área), as skills, os templates de CLAUDE.md, o hook de proteção e o guia interativo. Destaque o que é mais útil para a minha área.
-   b) Um passo a passo para importar os agents e as skills. Explique as duas opções do README (instalar como plugin com /plugin, que também ativa o hook de proteção, ou rodar o script em scripts/), recomende uma para mim e diga como conferir depois com /agents. Não instale nada sem eu confirmar.
-   c) Como abrir o guia de estudo interativo (guia/index.html) no meu navegador, com o comando certo para o meu sistema operacional, e o que vou encontrar em cada seção.
-   d) Como seguir a trilha de 30 dias: o que fazer hoje (dia 1) e nesta primeira semana.
-   e) Uma primeira tarefa prática de 10 minutos para eu ver o kit funcionando. Por exemplo, rodar a skill de conciliação bancária com os arquivos de exemplo em skills/conciliacao-bancaria/exemplos/, ou a tarefa equivalente para a minha área.
+3. Siga a seção "Onboarding" do CLAUDE.md: leia o material, me faça as perguntas, depois me dê o overview do kit, o passo a passo para importar os agents e as skills, abra o guia de estudo (guia/index.html) no meu navegador, me diga o que fazer no dia 1 da trilha de 30 dias e proponha uma primeira tarefa prática.
 
-4. No final, ofereça criar o meu CLAUDE.md pessoal (~/.claude/CLAUDE.md) a partir de templates/usuario-global/CLAUDE.md, personalizado com as minhas respostas. Só crie se eu disser que sim.
+Não instale nada e não crie arquivos fora dessa pasta sem me perguntar antes. Responda em português.
+```
 
-Responda em português, em passos numerados, com os comandos prontos para copiar.
+O Claude vai pedir permissão para rodar o `git clone` e outros comandos. Leia e aprove.
+
+## Nas próximas vezes
+
+Entre na pasta e abra o Claude. O `CLAUDE.md` do repositório é carregado sozinho, e o contexto do kit já estará disponível:
+
+```bash
+cd ~/Documentos/material-introdutorio-claude-code
+claude
 ```
 
 ## Prefere não usar o terminal?
 
-- Abra direto o arquivo `guia/index.html` no navegador (dê dois cliques nele) para estudar o guia interativo.
-- Para usar os agents no app Claude (claude.ai), siga o `claude-ai/README.md`: cada agent vira um Projeto.
-- O Claude Code também funciona no navegador, em [claude.ai/code](https://claude.ai/code): conecte sua conta do GitHub, escolha este repositório e cole o mesmo prompt.
+- **Claude Code no navegador:** em [claude.ai/code](https://claude.ai/code), conecte sua conta do GitHub, escolha este repositório e escreva "quero começar, siga o Onboarding do CLAUDE.md".
+- **Só o guia:** baixe o repositório (botão **Code → Download ZIP** no GitHub) e abra `guia/index.html` com dois cliques.
+- **App Claude (claude.ai):** siga o `claude-ai/README.md`; cada agent vira um Projeto.
