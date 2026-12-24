@@ -391,16 +391,17 @@ claude mcp list      # ver servidores
 <div class="areagrid">
 <div>
 <h3>Instalar este kit como plugin</h3>
-<div class="code"><pre>/plugin marketplace add ./kit-claude
+<div class="code"><pre>/plugin marketplace add thiagob742/material-introdutorio-claude-code
 /plugin install kit-claude-pro@kit-claude-pro
 
-# ou, depois de publicar a pasta no GitHub da sua empresa:
-/plugin marketplace add sua-org/kit-claude</pre></div>
+# ou, a partir de um clone local do repositório:
+/plugin marketplace add ./material-introdutorio-claude-code</pre></div>
+<p>O repositório <a href="https://github.com/thiagob742/material-introdutorio-claude-code">thiagob742/material-introdutorio-claude-code</a> é privado: quem for instalar precisa ter acesso a ele e estar autenticado no git.</p>
 <p>Como plugin, as skills ganham prefixo: <code>/kit-claude-pro:fechamento-mensal</code>. O hook de proteção só é ativado nesta forma de instalação.</p>
 </div>
 <div>
 <h3>Estrutura de um plugin</h3>
-<div class="code"><pre>kit-claude/
+<div class="code"><pre>material-introdutorio-claude-code/
 ├── .claude-plugin/
 │   ├── plugin.json        ← nome, versão, descrição
 │   └── marketplace.json   ← catálogo (opcional)
@@ -481,7 +482,7 @@ claude mcp list      # ver servidores
 </div></div></section>
 
 <footer class="band"><div class="wrap">
-<p>Kit Claude Pro · material de introdução. Os arquivos citados (agents, skills, templates, workflow e trilha) estão na pasta do kit. Recursos e nomes de menus do Claude mudam com frequência: confira a documentação oficial em <a href="https://code.claude.com/docs">code.claude.com/docs</a> e <a href="https://docs.claude.com">docs.claude.com</a>. Este guia não substitui a análise de profissional habilitado.</p>
+<p>Kit Claude Pro · material de introdução. Os arquivos citados (agents, skills, templates, workflow e trilha) estão no repositório <a href="https://github.com/thiagob742/material-introdutorio-claude-code">thiagob742/material-introdutorio-claude-code</a>. Recursos e nomes de menus do Claude mudam com frequência: confira a documentação oficial em <a href="https://code.claude.com/docs">code.claude.com/docs</a> e <a href="https://docs.claude.com">docs.claude.com</a>. Este guia não substitui a análise de profissional habilitado.</p>
 </div></footer>
 
 <script type="application/json" id="data-agents">{{AGENTS_JSON}}</script>
