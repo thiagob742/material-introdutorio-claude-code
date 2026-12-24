@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(python3 *)",
+      "Bash(pdftotext *)",
+      "Bash(pandoc *)",
+      "Write(./minutas/**)",
+      "Write(./pesquisa/**)",
+      "Edit(./minutas/**)",
+      "Edit(./pesquisa/**)",
+      "WebSearch"
+    ],
+    "ask": [
+      "Bash(rm *)",
+      "Bash(mv *)",
+      "WebFetch"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./documentos/**)",
+      "Write(./documentos/**)"
+    ]
+  }
+}

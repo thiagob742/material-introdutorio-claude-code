@@ -1,0 +1,12 @@
+{
+  "name": "kit-claude-pro",
+  "owner": { "name": "Kit Claude Pro" },
+  "metadata": { "description": "Marketplace do Kit Claude Pro" },
+  "plugins": [
+    {
+      "name": "kit-claude-pro",
+      "source": "./",
+      "description": "15 agents, 6 skills e hook de proteção de arquivos sensíveis para contabilidade, financeiro, jurídico, dev e automação."
+    }
+  ]
+}

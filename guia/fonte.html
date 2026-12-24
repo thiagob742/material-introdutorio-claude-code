@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia Claude no trabalho</title>
+<meta name="claude:search" content="Guia interativo em português para aprender a usar o Claude e o Claude Code em contabilidade, financeiro, jurídico, desenvolvimento de software e automação de processos. Mapa clicável do harness, construtor de prompts, catálogo de 15 agents e 6 skills para copiar, workflow, trilha de 30 dias com progresso e quiz. Visual suíço em branco, preto e vermelho, com grandes numerais por seção.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--red:light-dark(#e4002b,#ff3b55);--grey:light-dark(#6a6a6a,#a0a0a0);--soft:light-dark(#f2f2f2,#1b1b1b);--line:light-dark(#d9d9d9,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;overflow-wrap:anywhere}
+pre{margin:0;overflow-x:auto;background:var(--soft);padding:14px 16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+pre code{background:none;padding:0}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:auto}
+nav{border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+nav .wrap{display:flex;gap:4px 18px;padding-block:12px;white-space:nowrap}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--red)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+/* hero */
+.hero{border-top:10px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"intro map" "panel map";gap:0 clamp(24px,4vw,56px);align-items:start}
+.intro{grid-area:intro}.map{grid-area:map}.panel{grid-area:panel}
+.lede{font-size:19px;color:var(--ink)}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin:20px 0 26px}
+.figs b{display:block;font-size:clamp(40px,5vw,60px);font-stretch:112%;font-weight:800;line-height:1;color:var(--red)}
+.figs span{font-size:15px;color:var(--grey)}
+.map{position:relative;aspect-ratio:1;width:100%;max-width:620px;margin-inline:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--ink);background:var(--bg);padding:7px 11px;font-weight:700;font-size:14px;min-height:40px;white-space:nowrap}
+.node[aria-pressed=true],.node:hover{background:var(--ink);color:var(--bg)}
+.node[aria-pressed=true]{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.panel{border-top:4px solid var(--red);padding-top:16px;margin-top:8px}
+.panel h3{font-size:26px}
+.panel dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 14px;margin:12px 0}
+.panel dt{color:var(--grey);font-size:14px;padding-top:2px}
+.panel dd{margin:0}
+.spin{transform-origin:50px 50px;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+/* sections */
+.sec{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0 clamp(20px,3vw,48px);border-top:6px solid var(--ink);padding-top:22px}
+.num{font-size:clamp(72px,11vw,168px);font-weight:800;font-stretch:112%;line-height:.8;color:var(--red);letter-spacing:-.04em}
+.kicker{color:var(--grey);font-size:15px;margin:-4px 0 18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 32px;margin:18px 0}
+.cols>div{border-top:2px solid var(--ink);padding-top:12px}
+.cols h3{margin-bottom:.35em}
+.cols p{font-size:15.5px;margin:0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:14px}
+@media(min-width:601px){td code{white-space:nowrap}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tab{border:2px solid var(--ink);background:none;padding:9px 16px;font-weight:700;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.areagrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ul.clean{padding-left:1.1em;margin:0 0 1em}
+ul.clean li{margin:.3em 0}
+.chip{display:inline-block;border:1px solid var(--ink);padding:2px 8px;margin:0 6px 6px 0;font-size:14px;font-weight:600}
+.warn{border-left:6px solid var(--red);padding:10px 16px;background:var(--soft);margin:16px 0;max-width:80ch}
+.code{position:relative;margin:12px 0}
+.code .cp{position:absolute;top:6px;right:6px;border:1px solid var(--ink);background:var(--bg);font-size:13px;font-weight:700;padding:6px 10px;min-height:32px}
+.code pre{padding-right:84px}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;padding:10px 18px;min-height:44px}
+.btn.ghost{background:none;color:var(--ink)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:22px 0;border-top:4px solid var(--ink)}
+.steps div{padding:14px 14px 10px 0;border-right:1px solid var(--line)}
+.steps div:last-child{border-right:0}
+.steps b{display:block;font-size:44px;font-stretch:112%;line-height:1;color:var(--red)}
+.steps strong{display:block;font-size:18px;margin:6px 0 4px}
+.steps span{font-size:14.5px;color:var(--grey)}
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font-size:16px;border:2px solid var(--ink);background:var(--bg);padding:9px 10px;border-radius:0}
+textarea{min-height:76px;resize:vertical}
+.out pre{min-height:420px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* hierarchy bars */
+.bars div{display:flex;align-items:center;gap:14px;margin:6px 0}
+.bars i{display:block;height:34px;background:var(--ink);flex:none}
+.bars div:first-child i{background:var(--red)}
+.bars span{font-size:15px}
+/* agents */
+.agfilter{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.aglist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px 28px;margin-top:16px}
+.ag{border-top:3px solid var(--ink);padding-top:10px}
+.ag h3{font-size:18px;margin-bottom:4px;overflow-wrap:anywhere}
+.ag .meta{font-size:13px;color:var(--grey);margin-bottom:6px}
+.ag p{font-size:15px;margin-bottom:10px}
+.ag .row{display:flex;flex-wrap:wrap;gap:8px}
+.ag button{border:2px solid var(--ink);background:none;font-weight:700;font-size:14px;padding:6px 12px;min-height:40px}
+.ag details pre{max-height:360px;margin-top:8px;white-space:pre-wrap}
+/* trilha */
+.prog{height:14px;background:var(--soft);margin:10px 0 4px}
+.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.week{margin-top:22px}
+.week h3{border-top:2px solid var(--ink);padding-top:10px}
+.day{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.day input{width:24px;height:24px;margin:2px 0 0 4px;accent-color:var(--red)}
+.day label{font-weight:400;font-size:15.5px;margin:0}
+.day b{font-weight:700}
+/* quiz */
+.q{border-top:2px solid var(--ink);padding:14px 0;margin-top:8px}
+.q p{font-weight:700;font-size:17px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:none;padding:10px 14px;min-height:44px}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.opt.no{border-color:var(--red);color:var(--red)}
+.fb{font-size:15px;margin-top:8px;color:var(--grey)}
+.decide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,12em);border-top:2px solid var(--ink)}
+.decide div{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.decide div:nth-child(even){font-weight:800;font-stretch:112%;color:var(--red)}
+footer{border-top:10px solid var(--ink);font-size:14px;color:var(--grey)}
+@media(max-width:900px){.hero .wrap{grid-template-areas:"intro" "map" "panel"}.hero .wrap,.builder,.areagrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps div:nth-child(3){border-right:0}}
+@media(max-width:700px){.sub{display:none}.sec{grid-template-columns:minmax(0,1fr)}.num{font-size:72px;margin-bottom:10px}.node{font-size:13px;padding:5px 7px;min-height:34px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div{border-right:0}.panel dl{grid-template-columns:minmax(0,1fr)}.panel dt{padding:0}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--grey);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav aria-label="Seções"><div class="wrap scroll">
+<a href="#areas">Áreas</a><a href="#prompts">Prompts</a><a href="#comecar">Claude Code</a><a href="#harness">Harness</a><a href="#memoria">Memória</a><a href="#skills">Skills</a><a href="#agents">Agents</a><a href="#mcp">MCP</a><a href="#plugins">Plugins</a><a href="#agendar">Agendamentos</a><a href="#workflow">Workflow</a><a href="#trilha">Trilha 30 dias</a><a href="#seguranca">Segurança</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<header class="band hero" id="topo"><div class="wrap">
+<div class="intro">
+<h1>Claude para quem fecha balanço, revisa contrato e escreve código</h1>
+<p class="lede">O modelo é o motor. O que faz ele render no trabalho é o que você monta em volta: memória, ferramentas, permissões, skills, agents, conexões e agendamentos. Clique em cada peça do mapa para ver o que é e como usar.</p>
+<div class="figs">
+<div><b>15</b><span>agents prontos</span></div>
+<div><b>6</b><span>skills com script</span></div>
+<div><b>30</b><span>dias de trilha</span></div>
+</div>
+</div>
+<div class="panel" id="panel" aria-live="polite"></div>
+<div class="map" id="map">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<g id="spokes"></g>
+<circle cx="50" cy="50" r="31" fill="none" stroke="currentColor" stroke-width="2.2"/>
+<path id="arc" d="M 50 50 m -27.2 0 a 27.2 27.2 0 1 1 54.4 0" fill="none"/>
+<text font-size="3.4" font-weight="700" fill="currentColor" letter-spacing=".2"><textPath href="#arc" startOffset="50%" text-anchor="middle">HARNESS · CLAUDE CODE</textPath></text>
+<circle cx="50" cy="50" r="19.5" fill="none" stroke="var(--grey)" stroke-width=".5" stroke-dasharray="1.2 1.2"/>
+<g class="spin"><circle cx="50" cy="30.5" r="1.8" fill="var(--red)"/></g>
+<circle cx="50" cy="50" r="15" fill="var(--red)"/>
+<text x="50" y="49.5" font-size="5.2" font-weight="800" text-anchor="middle" fill="#fff">Claude</text>
+<text class="sub" x="50" y="55.2" font-size="2.4" text-anchor="middle" fill="#fff">pensar · agir · observar</text>
+</svg>
+</div>
+</div></header>
+
+<!-- 1 ÁREAS -->
+<section class="band" id="areas"><div class="wrap sec"><div class="num">1</div><div>
+<h2>Cada área ganha com tarefas diferentes</h2>
+<p class="kicker">O Claude rende mais em trabalho com muito texto, muitos arquivos e regras claras — e sempre com você revisando.</p>
+<div class="tabs" role="tablist" id="areatabs"></div>
+<div id="areabody"></div>
+<h3 style="margin-top:28px">Onde usar o Claude</h3>
+<table class="stack">
+<thead><tr><th>Superfície</th><th>Melhor para</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td><b>App Claude</b> (web, Desktop, celular)</td><td>Conversar, analisar documentos e planilhas, Projetos com instruções fixas, conectores, artefatos</td><td>Revisar um contrato em PDF dentro do Projeto "Revisor de Contratos"</td></tr>
+<tr><td><b>Claude Code</b> (terminal, IDE, app Desktop, claude.ai/code)</td><td>Trabalhar numa pasta ou repositório inteiro, rodar scripts, agents, hooks, MCP, agendamentos</td><td>Fechamento mensal com 40 arquivos de um cliente; desenvolver uma integração</td></tr>
+<tr><td><b>Cowork</b> (app Desktop)</td><td>Tarefas de escritório com o mesmo motor agêntico, sem terminal, nos arquivos do seu computador</td><td>Organizar uma pasta de notas fiscais e montar uma planilha-resumo</td></tr>
+<tr><td><b>API e Agent SDK</b></td><td>Colocar o Claude dentro dos seus próprios sistemas</td><td>Classificar automaticamente e-mails de clientes no seu ERP</td></tr>
+</tbody></table>
+</div></div></section>
+
+<!-- 2 PROMPTS -->
+<section class="band" id="prompts"><div class="wrap sec"><div class="num">2</div><div>
+<h2>Um bom prompt é um bom briefing</h2>
+<p class="kicker">Escreva como se fosse para um profissional brilhante que acabou de chegar e não conhece seu cliente.</p>
+<div class="cols">
+<div><h3>Contexto e porquê</h3><p>Diga quem vai ler, para que serve e o que está em jogo. "Vai para o conselho" muda a resposta inteira.</p></div>
+<div><h3>Tarefa com critério de pronto</h3><p>Verbos claros e o que define "terminado": "liste todas as variações acima de 20%" em vez de "analise".</p></div>
+<div><h3>Formato explícito</h3><p>Tabela com quais colunas, arquivo .xlsx, memorando de 1 página, código com testes.</p></div>
+<div><h3>Tags XML e exemplos</h3><p>Separe material de instrução com <code>&lt;contrato&gt;</code>. Um ou dois exemplos do resultado ensinam o estilo melhor que adjetivos.</p></div>
+<div><h3>Permissão para não saber</h3><p>"Se não tiver certeza, diga e explique o que precisaria." Isso reduz respostas inventadas.</p></div>
+<div><h3>Etapas e iteração</h3><p>Planejar → executar → revisar. A primeira resposta é rascunho: corrija com pedidos específicos.</p></div>
+</div>
+<h3 style="margin-top:26px">Monte o seu</h3>
+<p>Escolha um modelo, ajuste os campos e copie o resultado.</p>
+<div class="builder">
+<form id="pb" autocomplete="off">
+<label for="pb-preset">Modelo de partida</label>
+<select id="pb-preset"></select>
+<label for="pb-papel">Papel (ou agent a usar)</label>
+<input id="pb-papel">
+<label for="pb-contexto">Contexto</label>
+<textarea id="pb-contexto"></textarea>
+<label for="pb-tarefa">Tarefa</label>
+<textarea id="pb-tarefa"></textarea>
+<label for="pb-formato">Formato da entrega</label>
+<textarea id="pb-formato"></textarea>
+<label for="pb-restricoes">Restrições</label>
+<textarea id="pb-restricoes"></textarea>
+</form>
+<div class="out"><label>Prompt gerado</label><div class="code"><pre id="pb-out"></pre></div></div>
+</div>
+</div></div></section>
+
+<!-- 3 COMEÇAR -->
+<section class="band" id="comecar"><div class="wrap sec"><div class="num">3</div><div>
+<h2>Em dez minutos você está conversando com seus arquivos</h2>
+<p class="kicker">O Claude Code trabalha dentro de uma pasta: lê, cria e edita arquivos e roda comandos — sempre pedindo permissão para o que você não liberou.</p>
+<div class="cols">
+<div><h3>macOS, Linux ou WSL</h3><div class="code"><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div></div>
+<div><h3>Windows (PowerShell)</h3><div class="code"><pre>irm https://claude.ai/install.ps1 | iex</pre></div></div>
+<div><h3>Sem terminal</h3><p>Use a aba Code do app Claude Desktop, <a href="https://claude.ai/code">claude.ai/code</a> no navegador ou a extensão para VS Code / JetBrains.</p></div>
+</div>
+<h3>Primeira sessão</h3>
+<div class="code"><pre>cd ~/clientes/exemplo      # entre na pasta de trabalho
+claude                       # abre a sessão (faça login na primeira vez)
+&gt; o que tem nesta pasta e o que parece faltar para o fechamento de novembro?
+&gt; /init                      # gera um CLAUDE.md inicial para este projeto</pre></div>
+<h3 style="margin-top:22px">Comandos e atalhos que você vai usar todo dia</h3>
+<table class="stack">
+<thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+<tbody id="cmds"></tbody>
+</table>
+</div></div></section>
+
+<!-- 4 HARNESS -->
+<section class="band" id="harness"><div class="wrap sec"><div class="num">4</div><div>
+<h2>O harness decide o que o Claude pode ver e fazer</h2>
+<p class="kicker">Harness é tudo o que envolve o modelo: o loop de agente, as ferramentas, as permissões, as configurações, os hooks e a gestão do contexto.</p>
+<div class="cols">
+<div><h3>Loop de agente</h3><p>O Claude pensa, escolhe uma ferramenta (ler arquivo, editar, rodar comando, buscar na web), observa o resultado e repete até concluir. Você pode interromper com <code>Esc</code> a qualquer momento.</p></div>
+<div><h3>Modos de permissão</h3><p><code>Shift+Tab</code> alterna: <b>padrão</b> (pede aprovação), <b>aceitar edições</b>, <b>plan mode</b> (só investiga e propõe). Versões recentes têm também um modo <b>auto</b>, em que um classificador aprova ações seguras.</p></div>
+<div><h3>Contexto</h3><p>Tudo o que o Claude sabe na sessão cabe numa janela. <code>/context</code> mostra o uso, <code>/compact</code> resume, <code>/clear</code> recomeça. Troque de assunto? Limpe.</p></div>
+</div>
+<h3 style="margin-top:20px">Quem manda nas configurações (do mais forte ao mais fraco)</h3>
+<div class="bars">
+<div><i style="width:46%"></i><span>Política gerenciada da empresa</span></div>
+<div><i style="width:38%"></i><span>Argumentos da linha de comando</span></div>
+<div><i style="width:30%"></i><span><code>.claude/settings.local.json</code> — pessoal, no projeto</span></div>
+<div><i style="width:22%"></i><span><code>.claude/settings.json</code> — do time, versionado</span></div>
+<div><i style="width:14%"></i><span><code>~/.claude/settings.json</code> — seu usuário</span></div>
+</div>
+<h3 style="margin-top:22px">Permissões: liberar o seguro, bloquear o perigoso</h3>
+<div class="code"><pre>{
+  "permissions": {
+    "allow": ["Read", "Grep", "Bash(python3 *)", "Write(./**/saida/**)"],
+    "ask":   ["Bash(rm *)", "WebFetch"],
+    "deny":  ["Read(./.env)", "Read(./**/*.pfx)", "Edit(./**/entrada/**)"]
+  }
+}</pre></div>
+<h3 style="margin-top:22px">Hooks: o que precisa acontecer sempre</h3>
+<p>Um hook é um comando que o harness executa em um evento — não depende de o modelo "lembrar". Saída com código 2 em <code>PreToolUse</code> bloqueia a ação. O kit traz um hook que impede leitura de <code>.env</code> e certificados digitais e bloqueia comandos destrutivos.</p>
+<div class="chiprow" id="hookev"></div>
+</div></div></section>
+
+<!-- 5 MEMÓRIA -->
+<section class="band" id="memoria"><div class="wrap sec"><div class="num">5</div><div>
+<h2>O CLAUDE.md é a memória que você controla</h2>
+<p class="kicker">Arquivos Markdown lidos automaticamente no início de cada sessão. É onde mora o que é sempre verdade.</p>
+<table class="stack">
+<thead><tr><th>Nível</th><th>Arquivo</th><th>Use para</th></tr></thead>
+<tbody>
+<tr><td>Empresa</td><td>política gerenciada pela TI</td><td>Regras obrigatórias para todos</td></tr>
+<tr><td>Você</td><td><code>~/.claude/CLAUDE.md</code></td><td>Seu jeito de trabalhar, idioma, formatos, regras pessoais</td></tr>
+<tr><td>Projeto</td><td><code>./CLAUDE.md</code></td><td>Contexto do cliente, caso ou sistema; comandos; regras do time (versionado)</td></tr>
+<tr><td>Subpasta</td><td><code>./modulo/CLAUDE.md</code></td><td>Regras específicas, carregadas quando o Claude trabalha ali</td></tr>
+<tr><td>Automática</td><td>gerenciada pelo Claude</td><td>Em versões recentes, o Claude anota sozinho aprendizados do projeto; revise em <code>/memory</code></td></tr>
+</tbody></table>
+<div class="cols">
+<div><h3>Coloque</h3><p>Regime tributário, ERP, estrutura de pastas, comandos de teste, formato de saída, o que exige aprovação, erros que já aconteceram.</p></div>
+<div><h3>Não coloque</h3><p>Senhas, dados pessoais, textos longos (importe com <code>@referencias/arquivo.md</code>), coisas que mudam toda semana.</p></div>
+<div><h3>Cultive</h3><p>Ao fim de uma tarefa: "o que devemos adicionar ao CLAUDE.md para não errar isso de novo?". Edite com <code>/memory</code>.</p></div>
+</div>
+<div class="code"><pre># Cliente: Exemplo Engenharia Ltda
+## Contexto
+- Lucro Presumido · serviços de engenharia · ERP Domínio
+## Regras
+- Ajustes são PROPOSTOS em saida/ajustes_propostos.md; lançar só com aprovação
+- Folha: só totais por evento, nunca valores individuais
+## Aprendizados
+- 2026-11: banco passou a cobrar tarifa agrupada no dia 5 — conciliar com --agrupar
+@referencias/politicas-contabeis.md</pre></div>
+<p>O kit traz modelos prontos em <code>templates/</code> para usuário, contábil-financeiro, jurídico e software.</p>
+</div></div></section>
+
+<!-- 6 SKILLS -->
+<section class="band" id="skills"><div class="wrap sec"><div class="num">6</div><div>
+<h2>Skills transformam um procedimento em um comando</h2>
+<p class="kicker">Uma pasta com um <code>SKILL.md</code> (instruções) e, se quiser, scripts e modelos. O Claude só carrega o conteúdo quando o assunto aparece — ou quando você digita <code>/nome</code>.</p>
+<div class="areagrid">
+<div>
+<div class="code"><pre>~/.claude/skills/conciliacao-bancaria/
+├── SKILL.md          ← nome, descrição, passo a passo
+├── scripts/
+│   └── conciliar.py  ← executado, não lido
+└── exemplos/</pre></div>
+<div class="code"><pre>---
+name: conciliacao-bancaria
+description: Concilia extrato com razão usando
+  script em camadas. Use quando pedirem
+  conciliação, "bater banco"...
+---
+# Conciliação bancária
+1. Normalize os arquivos para CSV...
+2. Rode scripts/conciliar.py ...</pre></div>
+</div>
+<div>
+<h3>Por que funcionam</h3>
+<ul class="clean">
+<li><b>Divulgação progressiva:</b> só nome e descrição ficam sempre no contexto; o resto entra quando necessário. Dá para ter dezenas instaladas.</li>
+<li><b>A descrição é o gatilho:</b> diga o que faz e quando usar, com as palavras que as pessoas usam.</li>
+<li><b>Scripts dão precisão:</b> o cálculo roda em código determinístico, não na "cabeça" do modelo.</li>
+<li><b>Onde ficam:</b> <code>~/.claude/skills/</code> (você), <code>.claude/skills/</code> (projeto/time) ou dentro de plugins. No app Claude, envie como ZIP.</li>
+</ul>
+<h3>Skills do kit</h3>
+<div id="sklist"></div>
+</div>
+</div>
+</div></div></section>
+
+<!-- 7 AGENTS -->
+<section class="band" id="agents"><div class="wrap sec"><div class="num">7</div><div>
+<h2>Agents são especialistas com a própria mesa de trabalho</h2>
+<p class="kicker">Um subagent tem instruções, ferramentas e janela de contexto próprias. O Claude principal delega, o especialista trabalha isolado e devolve só o resultado — e vários podem rodar em paralelo.</p>
+<div class="cols">
+<div><h3>Como instalar</h3><p>Copie o arquivo para <code>~/.claude/agents/</code> (todos os projetos) ou <code>.claude/agents/</code> (só este projeto). Confira com <code>/agents</code>.</p></div>
+<div><h3>Como acionar</h3><p>Automático, pela descrição — ou explícito: "use o agente <b>conciliador</b> para as três contas".</p></div>
+<div><h3>Como criar o seu</h3><p><code>/agents</code> → criar novo. Descreva o especialista e o Claude gera o arquivo; depois refine o texto.</p></div>
+</div>
+<div class="agfilter" id="agfilter"></div>
+<div class="aglist" id="aglist"></div>
+</div></div></section>
+
+<!-- 8 MCP -->
+<section class="band" id="mcp"><div class="wrap sec"><div class="num">8</div><div>
+<h2>MCP liga o Claude aos sistemas onde seus dados já estão</h2>
+<p class="kicker">Model Context Protocol é o padrão aberto para conectar ferramentas: Drive, Gmail, Slack, Notion, GitHub, bancos de dados, navegador, APIs do seu ERP.</p>
+<div class="areagrid">
+<div>
+<h3>Adicionar no Claude Code</h3>
+<div class="code"><pre># servidor remoto (HTTP), com login OAuth via /mcp
+claude mcp add --transport http notion https://mcp.notion.com/mcp
+
+# servidor local (stdio): navegador automatizado
+claude mcp add --transport stdio playwright -- npx -y @playwright/mcp@latest
+
+claude mcp list      # ver servidores
+/mcp                 # dentro da sessão: status e autenticação</pre></div>
+<table>
+<thead><tr><th>Escopo</th><th>Vale para</th></tr></thead>
+<tbody>
+<tr><td><code>--scope local</code></td><td>Só você, neste projeto (padrão)</td></tr>
+<tr><td><code>--scope project</code></td><td>Todo o time, via <code>.mcp.json</code> versionado</td></tr>
+<tr><td><code>--scope user</code></td><td>Você, em todos os projetos</td></tr>
+</tbody></table>
+<p>No app Claude, o mesmo recurso aparece como <b>Conectores</b>, em Configurações.</p>
+</div>
+<div>
+<h3>Ideias por área</h3>
+<ul class="clean">
+<li><b>Contábil/financeiro:</b> Google Drive/Sheets ou SharePoint com as planilhas do cliente; banco de dados do ERP em usuário somente leitura.</li>
+<li><b>Jurídico:</b> repositório de documentos (Drive, Box, SharePoint); e-mail para montar histórico de negociação.</li>
+<li><b>Software:</b> GitHub/GitLab, Sentry, banco de dados de desenvolvimento, Playwright para testar telas.</li>
+<li><b>Automação:</b> Slack/Teams para notificações, calendário, APIs internas expostas como MCP.</li>
+</ul>
+<div class="warn"><b>Segurança:</b> instale só servidores confiáveis, dê o menor acesso possível (usuário de banco somente leitura) e lembre que conteúdo externo pode trazer instruções maliciosas — o Claude é treinado para resistir, mas suas permissões são a última barreira.</div>
+</div>
+</div>
+</div></div></section>
+
+<!-- 9 PLUGINS -->
+<section class="band" id="plugins"><div class="wrap sec"><div class="num">9</div><div>
+<h2>Plugins empacotam tudo para o time instalar com um comando</h2>
+<p class="kicker">Um plugin reúne agents, skills, comandos, hooks e servidores MCP. Marketplaces são catálogos de plugins (um repositório Git basta).</p>
+<div class="areagrid">
+<div>
+<h3>Instalar este kit como plugin</h3>
+<div class="code"><pre>/plugin marketplace add ./kit-claude
+/plugin install kit-claude-pro@kit-claude-pro
+
+# ou, depois de publicar a pasta no GitHub da sua empresa:
+/plugin marketplace add sua-org/kit-claude</pre></div>
+<p>Como plugin, as skills ganham prefixo: <code>/kit-claude-pro:fechamento-mensal</code>. O hook de proteção só é ativado nesta forma de instalação.</p>
+</div>
+<div>
+<h3>Estrutura de um plugin</h3>
+<div class="code"><pre>kit-claude/
+├── .claude-plugin/
+│   ├── plugin.json        ← nome, versão, descrição
+│   └── marketplace.json   ← catálogo (opcional)
+├── agents/*.md
+├── skills/*/SKILL.md
+├── hooks/hooks.json
+└── .mcp.json              ← servidores MCP (opcional)</pre></div>
+<p>Rode <code>/plugin</code> para navegar pelos marketplaces disponíveis — inclusive o oficial da Anthropic — e ativar, desativar ou atualizar plugins.</p>
+</div>
+</div>
+</div></div></section>
+
+<!-- 10 AGENDAMENTOS -->
+<section class="band" id="agendar"><div class="wrap sec"><div class="num">10</div><div>
+<h2>Agendamentos fazem o trabalho acontecer sem você abrir o Claude</h2>
+<p class="kicker">Quatro jeitos, do mais simples ao mais robusto.</p>
+<table class="stack">
+<thead><tr><th>Opção</th><th>Onde roda</th><th>Bom para</th><th>Como</th></tr></thead>
+<tbody>
+<tr><td><b>/loop</b></td><td>Na sessão aberta</td><td>Acompanhar algo por algumas horas</td><td><code>/loop 30m confira se chegaram extratos novos em ./entrada</code></td></tr>
+<tr><td><b>Tarefa agendada no Desktop</b></td><td>No seu computador, com o app aberto</td><td>Rotinas que leem arquivos locais</td><td>App Desktop → Agendadas</td></tr>
+<tr><td><b>Tarefa agendada na nuvem</b></td><td>Infraestrutura da Anthropic, mesmo com o computador desligado</td><td>Relatórios semanais a partir de repositórios e conectores (intervalo mínimo de 1 hora)</td><td><code>/schedule</code> no CLI, claude.ai/code ou app Desktop</td></tr>
+<tr><td><b>Headless + agendador</b></td><td>Onde você quiser: servidor, cron, Agendador do Windows, GitHub Actions</td><td>Automações de produção, integradas a outros sistemas</td><td><code>claude -p "..."</code></td></tr>
+</tbody></table>
+<h3>Exemplo: fluxo de caixa toda segunda às 7h (cron)</h3>
+<div class="code"><pre>0 7 * * 1  cd /dados/financeiro &amp;&amp; claude -p "/fluxo-caixa-13-semanas atualize com os arquivos novos de ./entrada e gere saida/resumo.md" \
+  --allowedTools "Read,Write,Bash(python3 *)" --output-format json &gt;&gt; logs/fluxo.log 2&gt;&amp;1</pre></div>
+<div class="warn">Automação agendada precisa de: permissões mínimas pré-aprovadas, <code>--dry-run</code> em tudo que grava ou envia, log e alguém notificado quando falhar. Nada fiscal, financeiro ou jurídico vai para fora sem aprovação humana.</div>
+</div></div></section>
+
+<!-- 11 WORKFLOW -->
+<section class="band" id="workflow"><div class="wrap sec"><div class="num">11</div><div>
+<h2>Um método serve para qualquer tarefa: C-E-P-E-V-R</h2>
+<p class="kicker">Contexto, Explorar, Planejar, Executar, Verificar, Registrar. O passo mais pulado — verificar — é o que mais importa.</p>
+<div class="steps" id="steps"></div>
+<h3>Quando usar o quê</h3>
+<div class="decide" id="decide"></div>
+<h3 style="margin-top:26px">Fluxos prontos</h3>
+<table class="stack">
+<thead><tr><th>Fluxo</th><th>Sequência</th></tr></thead>
+<tbody>
+<tr><td><b>Fechamento mensal</b></td><td><code>/fechamento-mensal</code> → conciliador → contador-analista → especialista-tributario → ajustes propostos (você aprova) → controller-auditor → analista-fpa + redator-tecnico</td></tr>
+<tr><td><b>Caixa semanal</b></td><td>Tarefa agendada às segundas → <code>/fluxo-caixa-13-semanas</code> → alerta se saldo &lt; mínimo → resumo de 1 página</td></tr>
+<tr><td><b>Revisão de contrato</b></td><td><code>/revisao-contratual</code> → revisor-contratos → compliance-lgpd → pesquisador-juridico (se houver tese) → advogado revisa → redator-tecnico</td></tr>
+<tr><td><b>Nova funcionalidade</b></td><td>Plan Mode + arquiteto-software → engenheiro-testes (TDD) → implementação → testes verdes → revisor-codigo → commit</td></tr>
+<tr><td><b>Processo vira robô</b></td><td><code>/automatizar-processo</code> → analista-processos → arquiteto-software → engenheiro-automacao + testes → revisão → agendamento</td></tr>
+</tbody></table>
+</div></div></section>
+
+<!-- 12 TRILHA -->
+<section class="band" id="trilha"><div class="wrap sec"><div class="num">12</div><div>
+<h2>Trinta dias do primeiro prompt à primeira automação</h2>
+<p class="kicker" id="progtxt">Marque cada dia concluído. O progresso fica salvo neste navegador.</p>
+<div class="prog"><i id="progbar"></i></div>
+<div id="trilhabody"></div>
+<p style="margin-top:14px"><button class="btn ghost" id="reset" type="button">Limpar progresso</button></p>
+</div></div></section>
+
+<!-- 13 SEGURANÇA -->
+<section class="band" id="seguranca"><div class="wrap sec"><div class="num">13</div><div>
+<h2>Você continua responsável pelo que sai assinado</h2>
+<p class="kicker">Seis regras que valem para contabilidade, jurídico e software.</p>
+<div class="cols">
+<div><h3>Números vêm de código</h3><p>Somas, conferências e cruzamentos com mais de dez números: peça um script. Recalcule os números-chave.</p></div>
+<div><h3>Fontes ou nada</h3><p>Norma, acórdão, súmula ou alíquota sem fonte verificada não entra no documento. Marque <code>[VERIFICAR]</code>.</p></div>
+<div><h3>Originais são sagrados</h3><p>Trabalhe em cópias e numa pasta <code>saida/</code>. Bloqueie edição de <code>entrada/</code> nas permissões.</p></div>
+<div><h3>Dados pessoais no mínimo</h3><p>LGPD e sigilo profissional: anonimize quando puder, use agregados, não coloque CPF e salários em relatórios.</p></div>
+<div><h3>Conta certa</h3><p>Confira nas configurações de privacidade se as conversas podem ser usadas para treinar modelos. Planos Team, Enterprise e a API não usam seus dados para treino por padrão.</p></div>
+<div><h3>Aprovação antes do irreversível</h3><p>Transmitir obrigação, pagar, enviar ao cliente, publicar, subir para produção: sempre com um humano aprovando.</p></div>
+</div>
+</div></div></section>
+
+<!-- 14 QUIZ -->
+<section class="band" id="quiz"><div class="wrap sec"><div class="num">14</div><div>
+<h2>Teste se você já sabe escolher a peça certa</h2>
+<p class="kicker" id="score">Sete situações reais. Clique na melhor resposta.</p>
+<div id="quizbody"></div>
+</div></div></section>
+
+<footer class="band"><div class="wrap">
+<p>Kit Claude Pro · material de introdução. Os arquivos citados (agents, skills, templates, workflow e trilha) estão na pasta do kit. Recursos e nomes de menus do Claude mudam com frequência: confira a documentação oficial em <a href="https://code.claude.com/docs">code.claude.com/docs</a> e <a href="https://docs.claude.com">docs.claude.com</a>. Este guia não substitui a análise de profissional habilitado.</p>
+</div></footer>
+
+<script type="application/json" id="data-agents">{{AGENTS_JSON}}</script>
+<script type="application/json" id="data-skills">{{SKILLS_JSON}}</script>
+<script type="application/json" id="data-trilha">{{TRILHA_JSON}}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=id=>{try{return JSON.parse($(id).textContent)}catch(e){return []}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+async function copy(text,btn){
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(text);btn.textContent='Copiado'}
+  catch(e){btn.textContent='Selecione e copie'}
+  setTimeout(()=>btn.textContent=old,1600);
+}
+function addCopy(root){
+  root.querySelectorAll('.code').forEach(c=>{
+    if(c.querySelector('.cp'))return;
+    const b=document.createElement('button');b.type='button';b.className='cp';b.textContent='Copiar';
+    b.addEventListener('click',()=>copy(c.querySelector('pre').textContent,b));
+    c.appendChild(b);
+  });
+}
+
+/* ---------- MAPA ---------- */
+const parts=[
+ {id:'prompt',n:'Prompt',sec:'prompts',o:'Sua instrução para o Claude. Contexto, objetivo, formato e restrições fazem mais diferença que qualquer truque.',w:'Caixa de mensagem; cite arquivos com @',c:'@2026-11/balancete.xlsx compare com outubro e liste variações acima de 20%',a:'Contábil: peça a análise de um balancete dizendo regime, materialidade e quem vai ler.'},
+ {id:'memoria',n:'Memória',sec:'memoria',o:'Arquivos CLAUDE.md lidos no início de toda sessão: o que é sempre verdade sobre você e sobre o projeto.',w:'~/.claude/CLAUDE.md e ./CLAUDE.md',c:'/memory',a:'Jurídico: registre no CLAUDE.md do caso quem representamos e a regra de nunca citar julgado não verificado.'},
+ {id:'ferramentas',n:'Ferramentas',sec:'harness',o:'O que o Claude consegue fazer: ler, buscar, editar e criar arquivos, rodar comandos, pesquisar na web, delegar a subagents.',w:'Embutidas no Claude Code',c:'"rode um script Python para somar os valores, não calcule de cabeça"',a:'Financeiro: peça que gere a planilha .xlsx com fórmulas em vez de colar números na conversa.'},
+ {id:'permissoes',n:'Permissões',sec:'harness',o:'Regras allow / ask / deny e modos (padrão, aceitar edições, plan mode). Definem o que roda sem perguntar e o que nunca roda.',w:'.claude/settings.json',c:'/permissions   ·   Shift+Tab',a:'Contábil: negue edição da pasta entrada/ para que originais do cliente nunca sejam alterados.'},
+ {id:'hooks',n:'Hooks',sec:'harness',o:'Comandos que o harness executa automaticamente em eventos (antes de uma ferramenta, depois de editar, ao terminar). Garantia, não pedido.',w:'settings.json → "hooks" ou hooks/hooks.json do plugin',c:'/hooks',a:'Software: formatar o código automaticamente a cada edição; bloquear leitura de .env.'},
+ {id:'skills',n:'Skills',sec:'skills',o:'Procedimentos empacotados (instruções + scripts) que o Claude carrega quando o assunto aparece ou quando você chama por /nome.',w:'~/.claude/skills/<nome>/SKILL.md',c:'/conciliacao-bancaria',a:'Contábil: a skill de conciliação roda um script em camadas e entrega a prova da diferença.'},
+ {id:'agents',n:'Subagents',sec:'agents',o:'Especialistas com instruções, ferramentas e contexto próprios. Trabalham isolados, em paralelo, e devolvem só o resultado.',w:'~/.claude/agents/<nome>.md',c:'/agents',a:'Jurídico: o revisor-contratos analisa enquanto o pesquisador-juridico busca fontes, sem poluir sua conversa.'},
+ {id:'mcp',n:'MCP',sec:'mcp',o:'Protocolo aberto para conectar o Claude a sistemas externos: Drive, Gmail, Slack, Notion, GitHub, bancos de dados, APIs.',w:'.mcp.json ou claude mcp add',c:'claude mcp add --transport http notion https://mcp.notion.com/mcp',a:'Financeiro: ler a planilha de contas a pagar direto do Drive, sem baixar e reenviar.'},
+ {id:'plugins',n:'Plugins',sec:'plugins',o:'Pacote com agents, skills, hooks e MCP para instalar ou compartilhar com um comando. Este kit é um plugin.',w:'.claude-plugin/plugin.json',c:'/plugin install kit-claude-pro@kit-claude-pro',a:'Time: todos os analistas do escritório com os mesmos agents e as mesmas proteções.'},
+ {id:'agenda',n:'Agendamentos',sec:'agendar',o:'Tarefas que rodam sozinhas: /loop na sessão, tarefas agendadas (Desktop ou nuvem) e Claude headless com cron ou GitHub Actions.',w:'/schedule · /loop · claude -p',c:'claude -p "/fluxo-caixa-13-semanas" --output-format json',a:'Automação: fluxo de caixa atualizado toda segunda às 7h, com resumo para a diretoria.'}
+];
+const map=$('map'),panel=$('panel'),spokes=$('spokes');
+const R=43;
+parts.forEach((p,i)=>{
+  const a=-Math.PI/2+i*2*Math.PI/parts.length;
+  p.x=50+R*Math.cos(a);p.y=50+R*Math.sin(a);
+  const b=document.createElement('button');
+  b.type='button';b.className='node';b.textContent=p.n;b.id='node-'+p.id;
+  b.style.left=p.x+'%';b.style.top=p.y+'%';
+  b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>show(p.id));
+  map.appendChild(b);
+});
+spokes.innerHTML=parts.map(p=>{
+  const a=Math.atan2(p.y-50,p.x-50);
+  return `<line id="sp-${p.id}" x1="${50+31*Math.cos(a)}" y1="${50+31*Math.sin(a)}" x2="${50+(R-5)*Math.cos(a)}" y2="${50+(R-5)*Math.sin(a)}" stroke="var(--line)" stroke-width=".8"/>`;
+}).join('');
+function show(id){
+  const p=parts.find(x=>x.id===id)||parts[0];
+  parts.forEach(x=>{
+    $('node-'+x.id).setAttribute('aria-pressed',x.id===p.id);
+    const l=$('sp-'+x.id);l.setAttribute('stroke',x.id===p.id?'var(--red)':'var(--line)');l.setAttribute('stroke-width',x.id===p.id?'1.6':'.8');
+  });
+  panel.innerHTML=`<h3>${esc(p.n)}</h3><p>${esc(p.o)}</p><dl><dt>Onde fica</dt><dd><code>${esc(p.w)}</code></dd><dt>Na sua área</dt><dd>${esc(p.a)}</dd></dl><div class="code"><pre>${esc(p.c)}</pre></div><p><a href="#${p.sec}">Ir para a seção</a></p>`;
+  addCopy(panel);
+  store.set('guia-map',p.id);
+}
+show(store.get('guia-map','memoria'));
+
+/* ---------- ÁREAS ---------- */
+const areas=[
+ {id:'contabil',n:'Contabilidade',u:['Classificar lançamentos de extratos com base no plano de contas','Comparar balancetes e explicar variações relevantes','Conciliações bancárias, de cartões e de adquirentes','Ler XMLs de NF-e em lote e montar relatórios','Minutas de notas explicativas e checklists de fechamento','Simular regimes tributários e impactos da Reforma (IBS/CBS)'],ag:['contador-analista','especialista-tributario','conciliador','controller-auditor'],sk:['fechamento-mensal','conciliacao-bancaria'],cu:'Cálculos sempre por script. Confirme a legislação vigente e a data-base. A responsabilidade técnica continua do contador.',p:'Use o agente conciliador. Concilie @entrada/extrato_itau_nov.csv com @entrada/razao_banco_nov.csv, tolerância de 3 dias, tentando agrupamentos. Entregue a prova da diferença e os ajustes sugeridos em tabela. Não altere os originais.'},
+ {id:'financeiro',n:'Financeiro',u:['Fluxo de caixa de 13 semanas com cenários','Análise real × orçado e bridge de EBITDA','Indicadores com fórmula explícita (PMR, PMP, ciclo de caixa, margens)','Modelos de precificação e de viabilidade','Resumos de 1 página e roteiros de apresentação para a diretoria'],ag:['analista-fpa','controller-auditor','engenheiro-dados','redator-tecnico'],sk:['fluxo-caixa-13-semanas'],cu:'Premissas em células separadas e nomeadas. Peça a revisão do controller-auditor antes de apresentar.',p:'Use o agente analista-fpa. Com @realizado_2026.xlsx e @orcado_2026.xlsx, explique as 5 maiores variações do EBITDA acumulado, separando preço, volume e custo. Entregue tabela, gráfico de cascata em PNG e 3 mensagens para a diretoria.'},
+ {id:'juridico',n:'Jurídico',u:['Triagem e revisão de contratos com matriz de riscos','Comparação de versões e pontos de negociação','Pesquisa de legislação com fontes oficiais','Mapeamento de dados pessoais e adequação à LGPD','Extração de cláusulas em lote (prazos, multas, reajustes)','Minutas de e-mails, notificações e peças para revisão'],ag:['revisor-contratos','pesquisador-juridico','compliance-lgpd','redator-tecnico'],sk:['revisao-contratual'],cu:'Modelos podem inventar jurisprudência com aparência real. Nada entra sem verificação na fonte oficial. Sigilo profissional: cuidado com conectores.',p:'/revisao-contratual @documentos/contrato_prestacao.pdf — representamos a CONTRATADA, valor mensal de R$ 40 mil, 24 meses. Foque em limitação de responsabilidade, rescisão e propriedade intelectual.'},
+ {id:'software',n:'Software',u:['Entender código legado e documentar','Implementar funcionalidades com testes primeiro','Revisão de código antes do commit','Integrações com ERPs, bancos e APIs públicas','Migrações de planilhas e macros para sistemas'],ag:['arquiteto-software','revisor-codigo','engenheiro-testes','engenheiro-dados'],sk:['preparar-projeto'],cu:'Use Plan Mode em tarefas grandes, exija testes verdes visíveis e nunca deixe segredos no código.',p:'(Plan Mode) Explore o projeto e, com o agente arquiteto-software, proponha como importar XMLs de NF-e para o Postgres. Mostre o plano e os testes que serão escritos antes do código.'},
+ {id:'automacao',n:'Automação',u:['Mapear rotinas manuais e calcular o retorno','Scripts que leem PDFs, XMLs e planilhas e geram relatórios','Integrações por API e notificações em Slack/Teams/e-mail','Robôs agendados com log, modo simulação e alerta de falha','Claude headless dentro de pipelines'],ag:['analista-processos','engenheiro-automacao','engenheiro-testes','revisor-codigo'],sk:['automatizar-processo'],cu:'Comece pequeno, mantenha aprovação humana antes de ações irreversíveis e meça o tempo antes e depois.',p:'/automatizar-processo Toda segunda baixo extratos de 4 bancos, cruzo com o contas a receber do ERP e aviso o comercial sobre quem pagou. Leva 3 horas.'}
+];
+const tabs=$('areatabs'),abody=$('areabody');
+tabs.innerHTML=areas.map(a=>`<button type="button" class="tab" role="tab" id="tab-${a.id}" aria-selected="false">${esc(a.n)}</button>`).join('');
+function area(id){
+  const a=areas.find(x=>x.id===id)||areas[0];
+  areas.forEach(x=>$('tab-'+x.id).setAttribute('aria-selected',x.id===a.id));
+  abody.innerHTML=`<div class="areagrid"><div><h3>Tarefas de alto valor</h3><ul class="clean">${a.u.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="warn"><b>Cuidado:</b> ${esc(a.cu)}</div></div><div><h3>Agents e skills do kit</h3><p>${a.ag.map(x=>`<a class="chip" href="#ag-${x}">${esc(x)}</a>`).join('')}${a.sk.map(x=>`<span class="chip">/${esc(x)}</span>`).join('')}</p><h3>Prompt para começar</h3><div class="code"><pre style="white-space:pre-wrap">${esc(a.p)}</pre></div></div></div>`;
+  addCopy(abody);store.set('guia-area',a.id);
+}
+areas.forEach(a=>$('tab-'+a.id).addEventListener('click',()=>area(a.id)));
+area(store.get('guia-area','contabil'));
+
+/* ---------- PROMPT BUILDER ---------- */
+const presets=[
+ {n:'Contábil — análise de balancete',papel:'Use o agente contador-analista.',contexto:'Cliente no Lucro Presumido, serviços de engenharia. Fechamento de novembro/2026. Arquivos: @entrada/balancete_nov.xlsx e @entrada/balancete_out.xlsx. O relatório vai para o sócio responsável, que tem 10 minutos para ler.',tarefa:'Compare os balancetes e liste: variações acima de 20% e R$ 5.000, saldos invertidos, contas transitórias com saldo e provisões possivelmente desatualizadas. Faça os cálculos com Python.',formato:'Resumo de 5 linhas no topo. Depois, tabela: conta | saldo out | saldo nov | variação | hipótese | pergunta ao cliente.',restricoes:'Não proponha lançamentos ainda. Não altere os arquivos. Se faltar informação, pergunte antes.'},
+ {n:'Tributário — comparar regimes',papel:'Use o agente especialista-tributario.',contexto:'Empresa de SaaS, faturamento previsto de R$ 3,6 milhões em 12 meses, folha de R$ 1,1 milhão/ano, clientes B2B em SP. A diretoria decide o regime de 2027.',tarefa:'Compare Simples Nacional (verifique anexo e fator R), Lucro Presumido e Lucro Real. Inclua como a transição para CBS/IBS pode alterar a comparação.',formato:'Recomendação no topo, tabela comparativa, planilha .xlsx com alíquotas em células de premissa, riscos e próximos passos.',restricoes:'Cite o dispositivo legal de cada alíquota. Indique a data-base da legislação. Marque "a validar" o que não puder confirmar.'},
+ {n:'Financeiro — caixa 13 semanas',papel:'Use o agente analista-fpa.',contexto:'Distribuidora com sazonalidade forte em dezembro. Arquivos: @entrada/contas_receber.xlsx, @entrada/contas_pagar.xlsx, saldo bancário de R$ 820 mil em 21/12/2026.',tarefa:'Projete o fluxo de caixa direto das próximas 13 semanas com cenários base, pessimista e otimista. Identifique a semana de menor saldo.',formato:'Planilha com abas Premissas, Recebimentos, Pagamentos, Fluxo e Cenários + resumo de 1 página.',restricoes:'Nenhum número fixo dentro de fórmulas. Destaque semanas abaixo do saldo mínimo de R$ 300 mil.'},
+ {n:'Jurídico — revisar contrato',papel:'Use o agente revisor-contratos.',contexto:'Representamos a CONTRATANTE. Contrato SaaS de R$ 240 mil/ano por 36 meses: @documentos/contrato_saas.pdf. Preocupação: dados ao fim do contrato e teto de responsabilidade.',tarefa:'Faça a revisão completa: matriz de riscos, lacunas e redações alternativas (ideal e de concessão).',formato:'Parecer executivo de até 6 linhas, matriz em tabela, redações numeradas e lista de pontos de negociação.',restricoes:'Não cite jurisprudência não verificada nesta sessão. Não altere o original.'},
+ {n:'Software — nova funcionalidade',papel:'Use o agente arquiteto-software (em Plan Mode).',contexto:'API em Python/FastAPI com Postgres. Precisamos importar XMLs de NF-e enviados pelos clientes.',tarefa:'Explore o projeto e proponha a implementação: validação do schema, extração de emitente, itens e impostos, gravação no banco e tratamento de duplicidade.',formato:'2 opções com prós e contras, recomendação, lista de arquivos a criar/alterar e os testes que serão escritos primeiro.',restricoes:'Não escreva código ainda. Siga as convenções do CLAUDE.md. Dinheiro em Decimal.'},
+ {n:'Automação — mapear rotina',papel:'Use o agente analista-processos.',contexto:'Toda segunda baixo extratos de 4 bancos, colo numa planilha, cruzo com o contas a receber do ERP e mando e-mail ao comercial com quem pagou. Leva 3 horas.',tarefa:'Mapeie o processo atual, classifique cada etapa (eliminar, simplificar, automatizar com regra, automatizar com IA, manter humano) e desenhe o processo futuro.',formato:'Fluxogramas Mermaid AS-IS e TO-BE, tabela de etapas, business case com horas economizadas e payback.',restricoes:'Mantenha aprovação humana antes do envio ao comercial. Faça as perguntas que faltarem antes de desenhar.'}
+];
+const F=['papel','contexto','tarefa','formato','restricoes'];
+const sel=$('pb-preset');
+sel.innerHTML=presets.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');
+function fill(i){const p=presets[i];F.forEach(f=>$('pb-'+f).value=p[f]);render()}
+function render(){
+  const v=f=>$('pb-'+f).value.trim();
+  const out=[v('papel'),v('contexto')&&`<contexto>\n${v('contexto')}\n</contexto>`,v('tarefa')&&`<tarefa>\n${v('tarefa')}\n</tarefa>`,v('formato')&&`<formato>\n${v('formato')}\n</formato>`,v('restricoes')&&`<restricoes>\n${v('restricoes')}\nSe não tiver certeza de algo, diga e explique o que precisaria para confirmar.\n</restricoes>`].filter(Boolean).join('\n\n');
+  $('pb-out').textContent=out;
+}
+sel.addEventListener('change',()=>fill(+sel.value));
+$('pb').addEventListener('input',e=>{if(e.target.id!=='pb-preset')render()});
+$('pb').addEventListener('submit',e=>e.preventDefault());
+fill(0);
+
+/* ---------- COMANDOS ---------- */
+const cmds=[['/init','Cria um CLAUDE.md inicial analisando a pasta'],['/memory','Abre e edita os arquivos de memória'],['@arquivo','Inclui um arquivo ou pasta no pedido'],['Shift+Tab','Alterna modos: padrão → aceitar edições → plan mode'],['Esc','Interrompe o Claude no meio da ação'],['Esc Esc  ou  /rewind','Volta a conversa e os arquivos a um ponto anterior'],['!comando','Roda um comando do terminal direto, sem passar pelo modelo'],['/context','Mostra quanto da janela de contexto está em uso'],['/compact','Resume a conversa para liberar contexto'],['/clear','Começa do zero (use ao trocar de assunto)'],['/agents','Lista, cria e edita subagents'],['/mcp','Status e autenticação dos servidores MCP'],['/plugin','Marketplaces e plugins'],['/permissions','Vê e edita o que é permitido'],['/hooks','Configura hooks'],['/model','Troca o modelo da sessão'],['/resume  ou  claude -c','Retoma uma conversa anterior'],['claude -p "..."','Modo headless: uma pergunta, uma resposta — base das automações'],['/help','Lista todos os comandos']];
+$('cmds').innerHTML=cmds.map(c=>`<tr><td><code>${esc(c[0])}</code></td><td>${esc(c[1])}</td></tr>`).join('');
+
+/* ---------- HOOK EVENTS ---------- */
+$('hookev').innerHTML=['SessionStart','UserPromptSubmit','PreToolUse','PostToolUse','Notification','Stop','SubagentStop','PreCompact','SessionEnd'].map(x=>`<span class="chip">${x}</span>`).join('');
+
+/* ---------- SKILLS ---------- */
+const skills=load('data-skills');
+$('sklist').innerHTML=skills.map(s=>`<p style="margin:0 0 10px"><code>/${esc(s.name)}</code> — ${esc(s.description.split('. Use')[0])}.</p>`).join('');
+
+/* ---------- AGENTS ---------- */
+const agents=load('data-agents');
+const areaNames=['Todos','Contábil','Financeiro','Jurídico','Software','Automação'];
+let agArea=store.get('guia-agarea','Todos');
+function agRender(){
+  $('agfilter').innerHTML=areaNames.map(a=>`<button type="button" class="tab" data-a="${a}" aria-selected="${a===agArea}">${a}</button>`).join('');
+  const list=agents.filter(a=>agArea==='Todos'||a.area.includes(agArea));
+  $('aglist').innerHTML=list.map(a=>`<div class="ag" id="ag-${esc(a.name)}"><h3>${esc(a.name)}</h3><div class="meta">${esc(a.area.join(' · '))} · modelo ${esc(a.model)} · ${esc(a.tools||'todas as ferramentas')}</div><p>${esc(a.short)}</p><div class="row"><button type="button" data-copy="${esc(a.name)}">Copiar arquivo</button></div><details><summary>Ver arquivo <code>${esc(a.name)}.md</code></summary><pre></pre></details></div>`).join('');
+  list.forEach(a=>{document.querySelector(`#ag-${a.name} pre`).textContent=a.content});
+}
+$('agfilter').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;agArea=b.dataset.a;store.set('guia-agarea',agArea);agRender()});
+$('aglist').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const a=agents.find(x=>x.name===b.dataset.copy);if(a)copy(a.content,b)});
+agRender();
+
+/* ---------- WORKFLOW ---------- */
+const steps=[['C','Contexto','CLAUDE.md, pasta certa, @arquivos, objetivo e público'],['E','Explorar','"Leia e me diga o que tem. Não altere nada."'],['P','Planejar','Plan Mode; você revisa e aprova o plano'],['E','Executar','Passos pequenos; delegue a agents; Esc para parar'],['V','Verificar','Recalcular, testar, auditor, conferir fontes'],['R','Registrar','Aprendizados no CLAUDE.md; repetição vira skill']];
+$('steps').innerHTML=steps.map(s=>`<div><b>${s[0]}</b><strong>${s[1]}</strong><span>${esc(s[2])}</span></div>`).join('');
+const decide=[['Algo que é sempre verdade sobre você ou o projeto','CLAUDE.md'],['Um procedimento que se repete','Skill'],['Um especialista com contexto isolado, ou trabalho em paralelo','Subagent'],['Algo que precisa acontecer sempre, sem depender do modelo','Hook'],['Acesso a um sistema externo','MCP'],['Compartilhar tudo com o time','Plugin'],['Rodar sem você presente','Agendamento']];
+$('decide').innerHTML=decide.map(d=>`<div>${esc(d[0])}</div><div>${esc(d[1])}</div>`).join('');
+
+/* ---------- TRILHA ---------- */
+const trilha=load('data-trilha');
+let done=store.get('guia-trilha',{});
+function trRender(){
+  $('trilhabody').innerHTML=trilha.map((w,wi)=>`<div class="week"><h3>${esc(w.semana)}</h3>${w.dias.map((d,di)=>{const k=wi+'-'+di;return `<div class="day"><input type="checkbox" id="d-${k}" data-k="${k}" ${done[k]?'checked':''}><label for="d-${k}"><b>${esc(d.titulo)}</b> ${esc(d.texto)}</label></div>`}).join('')}</div>`).join('');
+  prog();
+}
+function prog(){
+  const total=trilha.reduce((s,w)=>s+w.dias.length,0),n=Object.values(done).filter(Boolean).length;
+  $('progbar').style.width=(total?100*n/total:0)+'%';
+  $('progtxt').textContent=`${n} de ${total} etapas concluídas. O progresso fica salvo neste navegador.`;
+}
+$('trilhabody').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;store.set('guia-trilha',done);prog()});
+$('reset').addEventListener('click',()=>{done={};store.set('guia-trilha',done);trRender()});
+trRender();
+
+/* ---------- QUIZ ---------- */
+const quiz=[
+ {q:'Você quer que o Claude sempre saiba que o cliente é do Lucro Presumido e usa o ERP Domínio.',o:['Repetir no começo de cada prompt','Colocar no CLAUDE.md do projeto','Criar um hook','Instalar um servidor MCP'],c:1,e:'Fato permanente do projeto é memória: CLAUDE.md, carregado em toda sessão.'},
+ {q:'É obrigatório que nenhum arquivo .env ou certificado .pfx seja lido, mesmo se o modelo "esquecer" a instrução.',o:['Escrever "não leia .env" no prompt','Criar uma skill de segurança','Regra deny nas permissões e/ou hook PreToolUse','Pedir ao agente revisor-codigo'],c:2,e:'Garantia vem do harness: permissões deny e hooks rodam independentemente do modelo.'},
+ {q:'O fechamento mensal tem 8 etapas que você repete todo mês, com scripts de apoio.',o:['Skill','Subagent','MCP','Tarefa agendada'],c:0,e:'Procedimento repetível com instruções e scripts é uma skill — e pode ser chamado com /fechamento-mensal.'},
+ {q:'Você quer revisar um contrato e, ao mesmo tempo, pesquisar legislação, sem lotar sua conversa de resultados de busca.',o:['Abrir duas abas do navegador','Usar subagents (revisor-contratos e pesquisador-juridico)','Aumentar o CLAUDE.md','Usar /compact antes'],c:1,e:'Subagents trabalham em contextos separados, em paralelo, e devolvem só a conclusão.'},
+ {q:'As planilhas de contas a pagar ficam no Google Drive da empresa.',o:['Baixar e anexar sempre','Conectar via MCP / conector','Criar um hook','Colar os dados no prompt'],c:1,e:'MCP (no app: Conectores) dá acesso direto à fonte, sem cópia manual.'},
+ {q:'Um relatório precisa sair toda segunda às 7h, mesmo com seu notebook desligado.',o:['/loop 1h','Tarefa agendada na nuvem','Tarefa agendada no Desktop','Lembrar de rodar manualmente'],c:1,e:'Tarefas na nuvem rodam na infraestrutura da Anthropic; as do Desktop exigem o computador ligado e o app aberto.'},
+ {q:'O Claude citou um acórdão do STJ que você não encontra no site do tribunal.',o:['Usar, porque o Claude normalmente acerta','Pedir para o Claude confirmar se existe','Não usar; registrar a regra de verificação no CLAUDE.md e conferir na fonte oficial','Trocar de modelo'],c:2,e:'Citação não localizada na fonte oficial não entra no documento. Perguntar ao próprio modelo não é verificação.'}
+];
+let qs=store.get('guia-quiz',{});
+function qRender(){
+  $('quizbody').innerHTML=quiz.map((q,i)=>{
+    const a=qs[i];
+    return `<div class="q"><p>${i+1}. ${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button type="button" class="opt ${a!==undefined?(j===q.c?'ok':(j===a?'no':'')):''}" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div>${a!==undefined?`<div class="fb">${a===q.c?'Certo.':'Não exatamente.'} ${esc(q.e)}</div>`:''}</div>`;
+  }).join('');
+  const n=Object.keys(qs).length,ok=Object.entries(qs).filter(([i,a])=>quiz[i].c===a).length;
+  $('score').textContent=n?`${ok} de ${n} certas${n===quiz.length?' — quiz completo.':'.'}`:'Sete situações reais. Clique na melhor resposta.';
+}
+$('quizbody').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.q;if(qs[i]!==undefined)return;qs[i]=+b.dataset.o;store.set('guia-quiz',qs);qRender()});
+qRender();
+
+addCopy(document);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#pb input,#pb textarea,#pb select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

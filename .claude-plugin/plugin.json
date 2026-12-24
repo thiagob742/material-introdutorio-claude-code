@@ -1,0 +1,17 @@
+{
+  "name": "kit-claude-pro",
+  "version": "1.0.0",
+  "description": "Agents, skills e proteções para usar Claude Code em contabilidade, financeiro, jurídico, desenvolvimento de software e automação de processos (contexto brasileiro).",
+  "author": {
+    "name": "Kit Claude Pro"
+  },
+  "keywords": [
+    "contabilidade",
+    "financeiro",
+    "juridico",
+    "automacao",
+    "lgpd",
+    "pt-br"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "erp-exemplo": {
+      "type": "http",
+      "url": "https://mcp.exemplo-erp.com.br/mcp",
+      "headers": { "Authorization": "Bearer ${ERP_TOKEN}" }
+    }
+  }
+}

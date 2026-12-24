@@ -1,0 +1,17 @@
+# segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+# gerados (rode os scripts para recriar)
+claude-ai/skills-zip/
+*.zip
+saida/
+saida_teste/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
